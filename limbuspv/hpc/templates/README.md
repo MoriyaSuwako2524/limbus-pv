@@ -22,7 +22,7 @@ Conda env: `${WORK}/software/envs/lora` (torch + diffusers + sd-scripts deps + b
 - When relaying files through a login node, keep each transfer under ~256 MB and split larger outputs into parts.
 - Wan2.2-I2V-A14B fits on one H100 / L40S without CPU offload. Enabling offload made it far slower.
 - Real-ESRGAN `x4plus_anime_6B` + tiled fp16 inference (tile 544, pad 16) runs at ~0.8 s per 1080p frame on an L40S. Then downscale 4K×4 → 3840×2160 with antialiasing.
-- Image batches made with an external image-generation CLI are not included here.
+- `codex/`: GPT-image batches through the Codex CLI (`codex_batch.sh <job>`). Set `CODEX_HOME` inside `$WORK` and run at most 3 in parallel. Each prompt must name its output file, and an image is retried once if it is missing.
 
 ## 部署位置 / Deploy map
 
