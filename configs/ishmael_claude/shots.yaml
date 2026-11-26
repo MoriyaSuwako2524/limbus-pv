@@ -1,0 +1,211 @@
+pv: Ishmael Claude (Haute Couture::Anthropic Claude Ishmael)
+note: Env per shot exactly as used for the final PV renders (rr4/rr6/rr7). DEBUFF_INIT is the ledger state carried in from the previous shot.
+shots:
+  05-06:
+    script: shot05_06_s11_think.py
+    desc: battle entry + skill 1-1 (Sonnet, 2 coins)
+    output: pv_shot05_06_1080p.mp4
+    env:
+      POSE2: c2_a_grip
+      DEBUFF_INIT: {}
+      SIN: gloom
+      PFX: auto
+  '07':
+    script: shot07_s21.py
+    desc: skill 2-1 Artifact (Sonnet, 3 coins)
+    output: pv_shot07_1080p.mp4
+    env:
+      POSE3: c3_a_frame
+      POSE3D: c3_a_frame_nobook
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+      SIN: pride
+      PFX: auto
+  08:
+    script: shot08_evade.py
+    desc: defense 1 evade
+    output: pv_shot08_evade_1080p.mp4
+    env:
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+      SIN: pride
+  09:
+    script: shot09_context_compress.py
+    desc: 'special: context compression'
+    output: pv_shot09_ctx_1080p.mp4
+    env:
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+      SIN: sloth
+      PFX: auto
+  '10':
+    script: shot10_s31.py
+    desc: skill 3-1 time-stop page (Sonnet), Gemini+Grok enter
+    output: pv_shot10_s31_1080p.mp4
+    env:
+      TIER3: sonnet
+      ENTER: '1'
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+      SIN: wrath
+      PFX: auto
+  '11':
+    script: shot_switch.py
+    desc: model switch Sonnet->Opus
+    output: pv_shot11_switch_opus_1080p.mp4
+    env:
+      TR_FROM: sonnet
+      TR_TO: opus
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+        gem:
+        - sonnet
+        - 2
+        grok:
+        - sonnet
+        - 2
+      SIN: pride
+  11b:
+    script: shot_s21_opus.py
+    desc: skill 2-1 (Opus)
+    output: pv_shot11b_s21_opus_1080p.mp4
+    env:
+      POSE3: c3_a_frame
+      POSE3D: c3_a_frame_nobook
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - sonnet
+        - 3
+        gem:
+        - sonnet
+        - 2
+        grok:
+        - sonnet
+        - 2
+      SIN: pride
+      PFX: auto
+  11c:
+    script: shot10_s31.py
+    desc: skill 3-1 (Opus)
+    output: pv_shot11c_s31_opus_1080p.mp4
+    env:
+      TIER3: opus
+      DEBUFF_INIT:
+        ds:
+        - opus
+        - 3
+        gem:
+        - sonnet
+        - 2
+        grok:
+        - sonnet
+        - 2
+      SIN: wrath
+      PFX: auto
+  '13':
+    script: shot13_counter.py
+    desc: defense 2 counter (Opus) +2.6 s hold
+    output: pv_shot13_counter_1080p.mp4
+    env:
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - opus
+        - 3
+        gem:
+        - opus
+        - 2
+        grok:
+        - opus
+        - 2
+      SIN: envy
+      PFX: auto
+      EXT13: '2.6'
+      T_OVR: '8.60'
+  '14':
+    script: shot_switch.py
+    desc: model switch Opus->Fable
+    output: pv_shot14_switch_fable_1080p.mp4
+    env:
+      TR_FROM: opus
+      TR_TO: fable
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - opus
+        - 3
+        gem:
+        - opus
+        - 2
+        grok:
+        - opus
+        - 2
+      SIN: pride
+  14b:
+    script: shot_s21_fable.py
+    desc: skill 2-1 (Fable, burnt pages)
+    output: pv_shot14b_s21_fable_1080p.mp4
+    env:
+      POSE3: c3_a_frame
+      POSE3D: c3_a_frame_nobook
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - opus
+        - 3
+        gem:
+        - opus
+        - 2
+        grok:
+        - opus
+        - 2
+      SIN: pride
+      PFX: auto
+      PAGEDMG: burn
+  14c:
+    script: shot10_s31.py
+    desc: skill 3-1 (Fable)
+    output: pv_shot14c_s31_fable_1080p.mp4
+    env:
+      TIER3: fable
+      DEBUFF_INIT:
+        ds:
+        - fable
+        - 3
+        gem:
+        - opus
+        - 2
+        grok:
+        - opus
+        - 2
+      SIN: wrath
+      PFX: auto
+  '16':
+    script: shot16_deathsave.py
+    desc: Fable death-save -> Sonnet
+    output: pv_shot16_deathsave_1080p.mp4
+    env:
+      ROSTER: '3'
+      DEBUFF_INIT:
+        ds:
+        - fable
+        - 3
+        gem:
+        - fable
+        - 2
+        grok:
+        - fable
+        - 2
+      SIN: envy

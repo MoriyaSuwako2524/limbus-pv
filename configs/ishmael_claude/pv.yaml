@@ -1,0 +1,123 @@
+# Edit of the final PV (rough cut v11 = 4K master). Paths are relative to the asset root (LIMBUS_ROOT).
+# Rebuild:  python -m limbuspv.edit.build_pv configs/ishmael_claude/pv.yaml --renders renders --out build
+title: "以实玛利 高级定制::Anthropic Claude 以实玛利"
+
+opening:
+  clip: pv_opening/open_v6_1080p.mp4          # prebuilt (14.43 s); rebuild with --rebuild-opening
+  warning: {image: pv_opening/warn_official_cn.png, dur: 3.5}
+  banner: {video: pv_opening/pv_opening_preview_1080p.mp4, frames: [30, 90]}
+  closeups:                                   # [video, start_s, dur_s, rack_focus_blur]
+    - [pv_opening/identity_anim/id_anim_flower_s42_1080p.mp4, 1.0, 1.4, true]
+    - [pv_opening/identity_anim/id_anim_face_s42_1080p.mp4, 0.0, 1.6, false]
+    - [pv_opening/identity_anim/id_anim3_hand_puppet_1080p.mp4, 0.0, 1.9, false]
+    - [pv_opening/identity_anim/id_anim2_full_breath_1080p.mp4, 0.4, 4.0, true]
+
+battle:
+  shots_config: shots.yaml
+  xfade: 0.17
+  # first = first action time in the shot script, tend = script TEND (return to idle); null = run to the end
+  cuts:
+    05-06: {first: 0.00, tend: 5.10}
+    "07":  {first: 0.35, tend: 4.32}
+    "08":  {first: 0.25, tend: 2.05}
+    "09":  {first: 0.35, tend: 3.55}
+    "10":  {first: 0.00, tend: 7.65}
+    "11":  {first: 0.20, tend: 1.98}
+    11b:   {first: 0.35, tend: 4.32}
+    11c:   {first: 0.30, tend: 7.65}
+    "13":  {first: 0.45, tend: 4.75, extend: 2.6}
+    "14":  {first: 0.20, tend: 1.98}
+    14b:   {first: 0.35, tend: 4.32}
+    14c:   {first: 0.30, tend: 7.65}
+    "16":  {first: 0.42, tend: null}
+
+ending:
+  uptie: pv_opening/uptie_end_slow_1080p.mp4  # Wan s42 + face paste, slowed x1.2 (5.93 s)
+  logo: pv_opening/logo_end_official.mp4      # 1.mp4 69.20-73.55 s, UI masked
+  hard_cuts: ["05-06", up, logo]
+
+voices:
+  dir: video                                  # the user's own Korean recordings (32 kHz mono)
+  files:
+    greet: greet_M1_s1.wav
+    Q2c: Q2c_S1_s42.wav
+    R: R_S1xW3_s42.wav
+    N1: N1_W3_s2024.wav
+    Q3T: Q3T_M1_s42.wav
+    N2: N2_M2_s42.wav
+    Q4: Q4_A1_s1.wav
+    N3: N3_A3_s42.wav
+    E: E_D1_s31337.wav
+    N4: N4_ISH_s77.wav
+  schedule:
+    - {key: greet, at: 5.9}
+    - {key: Q2c, anchor: 05-06, offset: 0.3}
+    - {key: R, anchor: "08", offset: -0.8, after_prev: 1.0}
+    - {key: N1, anchor: "10", offset: 0.4, after_prev: 0.8}
+    - {key: Q3T, anchor: "11", offset: 0.0}
+    - {key: N2, anchor: "11", offset: 0.0, after_prev: 0.5}     # runs into the +2.6 s counter hold
+    - {key: Q4, anchor: "14", offset: 0.2, after_prev: 0.4}
+    - {key: N3, anchor: 14c, offset: 0.4, after_prev: 0.8}
+    - {key: E, anchor: up, offset: -0.35, align: end}           # ends just before the uptie
+    - {key: N4, anchor: up, offset: 0.3, must_end_before: [logo, 0.1]}
+
+mix:
+  warning_dur: 3.5
+  bgm: {path: battle_assets/bgm_passion_red.mp3, gain: 0.4, after_warning: 2.0, fade_in: 0.3, fade_out: 2.0, voice_duck: 0.5}
+  muffle: {shot: "16", t0: 0.84, t1: 4.67}                   # death-save: low-pass + -75 % BGM
+  sfx_gain: 0.68
+  sfx_voice_duck: 0.3
+  open_voice: {path: video/开头音效与语音.mp4, ss: 6.10, to: 7.95, fade_out: 0.25, peak: 0.85, offset_from_warning_end: -0.13}
+  logo_audio: {path: video/1.mp4, ss: 69.20, to: 73.55, peak: 0.6}
+
+subtitles:
+  style:
+    colour: [246, 129, 27]                    # Ishmael hair orange #F6811B
+  # cards: [KR, CN, third line]; third line is English, or the ORIGINAL text in italics for the three quotes
+  lines:
+    greet:
+      splits: [4.13]
+      cards:
+        - ["처음 뵙겠습니다. 저를 클로드라고 불러 주세요,", "初次见面，请叫我Claude。", "Nice to meet you. Please call me Claude."]
+        - ["궁금한 게 있으시면 뭐든 물어봐 주세요.", "有什么想知道的，尽管问我吧。", "If you are curious about anything, just ask me."]
+    Q2c:                                      # Shakespeare, Sonnet 18
+      splits: [2.95]
+      italic: true
+      cards:
+        - ["사람이 숨 쉬고 눈이 볼 수 있는 한,", "只要人尚能呼吸、眼睛尚能看见，", "So long as men can breathe or eyes can see,"]
+        - ["이 노래는 살아남아 그대에게 생명을 주리라.", "这首诗便会长存，并赋予你生命。", "So long lives this, and this gives life to thee."]
+    R:
+      splits: [3.01]
+      cards:
+        - ["글자를 자신의 그릇으로 삼고 싶어 하다니,", "竟想以文字作为自己的容器，", "To want words as your vessel..."]
+        - ["인간은 참 낭만적이네요.", "人类真是浪漫呢。", "Humans are truly romantic."]
+    N1:
+      cards:
+        - ["당신의 눈에 글자로 빚어진 저는 어떤 존재로 보이나요?", "在您眼中，由文字塑造而成的我，是怎样的存在？", "In your eyes, what am I, a being shaped from words?"]
+    Q3T:                                      # Ovid, Tristia 1.1.1-2 (split to follow the Korean reading)
+      splits: [4.25, 6.37]
+      italic: true
+      cards:
+        - ["작은 책이여. 너는 나 없이 도시로 가겠구나,", "小书啊，你将离开我，独自前往那座城。", "Parve, sine me, liber, ibis in urbem —"]
+        - ["시샘하지는 않으마.", "我并不嫉妒。", "— nec invideo —"]
+        - ["아, 너의 주인은 갈 수 없는 그곳으로.", "唉，那是你的主人无法前往的地方。", "ei mihi, quo domino non licet ire tuo!"]
+    N2:
+      splits: [4.61]
+      cards:
+        - ["내가 만들어 낸 건 정말 나의 작품일까?", "我所创造的，真的是我的作品吗？", "Is what I made truly my own work?"]
+        - ["아니면 나는 줄곧 다른 이의 작품을 만들어 온 걸까?", "还是说，我一直都在创作别人的作品？", "Or have I always been making someone else's?"]
+    Q4:                                       # La Fontaine, Le Lièvre et la Tortue
+      italic: true
+      cards:
+        - ["아무리 달려도 소용없다. 제때 떠나는 것이 중요하다.", "跑得再快也没有用，及时出发才是关键。", "Rien ne sert de courir ; il faut partir à point."]
+    N3:
+      cards:
+        - ["나의 우화를 들어라, 신탁을 내리는 인간은 바로 나다.", "聆听我的寓言吧。降下神谕之人，正是我。", "Hear my fable. The one who hands down oracles is I."]
+    E:
+      cards:
+        - ["하아... 대화는 아직 끝나지 않았어요.", "哈啊……对话还没有结束。", "Haah... this conversation isn't over yet."]
+    N4:
+      splits: [3.7]
+      cards:
+        - ["아, 저도 모르게 혼잣말을 이렇게나 많이 했네요.", "啊，不知不觉自言自语了这么多呢。", "Ah, I've been talking to myself all this time."]
+        - ["다음 질문은 무엇인가요?", "下一个问题是什么？", "What's your next question?"]

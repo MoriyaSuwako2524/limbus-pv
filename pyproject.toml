@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "limbuspv"
+version = "0.1.0"
+description = "Procedural 2D battle-PV toolkit for Limbus Company fan identities (shot rendering, editing, subtitles, HPC templates)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pillow", "imageio-ffmpeg", "pyyaml", "requests"]
+
+[project.optional-dependencies]
+analysis = ["opencv-python-headless"]
+
+[tool.setuptools.packages.find]
+include = ["limbuspv*"]
+
+[tool.setuptools.package-data]
+"limbuspv.hpc" = ["templates/**/*"]

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+renders/
+regress/
+out/
+*.mp4
+*.wav
+*.mp3
+*.ogg
+*.png
+*.jpg
+*.webp
+*.gif
+*.safetensors
+limbuspv.local.yaml

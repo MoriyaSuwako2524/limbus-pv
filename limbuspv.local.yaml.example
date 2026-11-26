@@ -1,0 +1,7 @@
+# Copy to limbuspv.local.yaml (git-ignored) and edit.
+asset_root: D:/limbus_assets          # official art/sprites/BGM/SFX + your generated chibis (never committed)
+# extras: D:/limbus_assets/pv_battle/extras
+hpc:
+  work: /scratch/<user>               # replaces ${WORK} in limbuspv/hpc/templates
+  slurm_account: <account>            # replaces ${SLURM_ACCOUNT}
+  email: you@example.com              # replaces ${EMAIL} (optional)
