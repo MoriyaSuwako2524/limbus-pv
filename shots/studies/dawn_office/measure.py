@@ -28,7 +28,11 @@ def measure(shot):
     rows = []
     for i,frame in enumerate(samples):
         r,g,b = frame.astype(float).transpose(2,0,1)
-        gray = float(np.median(frame[:15,::8,1]))
+        # Fire fills the top edge of close shots. Read the modal neutral
+        # stage tone from the whole frame so the matte does not flash white.
+        neutral_stage=(np.maximum(np.maximum(r,g),b)-np.minimum(np.minimum(r,g),b)<15)&(g>=44)&(g<=130)
+        gray=(float(np.bincount(g[neutral_stage].astype(int)).argmax()) if neutral_stage.sum()>80
+              else float(np.median(frame[:15,::8,1])))
         mask = (r>139)&(r-g>18)&(g-b>16)
         yy,xx = np.nonzero(mask)
         area = len(xx)/mask.size
