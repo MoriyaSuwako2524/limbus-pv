@@ -135,7 +135,7 @@ Lethe/BepInEx/plugins/Lethe/mods/<Mod>/
 | `skillLevelCorrection` | 攻击等级修正 |
 | `defaultValue` / `coinList[].scale` | 基础威力 / 硬币威力 |
 | `targetNum` | 攻击权重 |
-| `defType` | `ATTACK`、`EVADE`、反击等，守备技能靠它区分 |
+| `defType` | `ATTACK` 攻击、`GUARD` 防御、`EVADE` 闪避、`COUNTER` 反击 |
 | `skillMotion` | 对应 Motions 的动作名，`S1`–`S21`、`Default` 等 |
 | `attributeType` | 罪孽。游戏内部名和颜色对应：CRIMSON 暴怒、SCARLET 色欲、AMBER 怠惰、SHAMROCK 暴食、AZURE 忧郁、INDIGO 傲慢、VIOLET 嫉妒 |
 | `atkType` | `SLASH` 斩击、`PENETRATE` 突刺、`HIT` 打击 |
@@ -274,7 +274,7 @@ Modular/TIMING:EndSkill
 | `EveryTarget`、`SubTarget`、`All` | 本技能目标 / 副目标 / 全场 |
 | `EveryCoreAlly`、`EveryCoreEnemy` | 我方 / 敌方全体，按本体算 |
 | `inst<实例号>`、`id<单位ID>`、`adjLeft` | 指定单位、相邻单位 |
-| `LowestHPAlly1`、`RandomEnemy2` 一类组合 | 词缀组合：`Slowest` `Fastest` `HighestHP` `LowestHP` `Random`，加 `Ally`/`Enemy`，可再加 `ExceptSelf`、`ExceptTarget`、`NoParts`、`AbnoOnly` |
+| `LowestHPAlly1`、`RandomEnemy2` 一类组合 | 词缀组合：`Slowest` `Fastest` `HighestHP` `LowestHP` `Random`，加 `Ally`/`Enemy`，可再加 `ExceptSelf`、`ExceptTarget`、`NoParts`、`AbnoOnly`。末尾数字是人数，默认 1；加 `$状态名` 只选带该状态的 |
 
 异想体的部位是单独的单位，需要本体时用带 `Core` 的写法。最后一行的组合我们没有用过，用前先试。
 
@@ -490,7 +490,7 @@ deflate 全部帧的 BC7 数据依次相接（raw deflate，没有 zlib 头）
 </Project>
 ```
 
-`interop/` 是 BepInEx 首次启动时生成的游戏接口。`dotnet build -c Release -p:Lethe=<Lethe 目录>`，把 DLL 放进 `BepInEx/plugins/`。
+`interop/` 是 BepInEx 首次启动时生成的游戏接口。`dotnet build -c Release -p:Lethe=<Lethe 目录>`，把 DLL 放进 `BepInEx/plugins/`。以后重编时，`plugins/*.dll` 会把自己的旧 DLL 也引用进来，出现类型重名警告（CS0436），可以忽略。
 
 ```csharp
 [BepInPlugin("you.yourmod", "YourMod", "1.0.0")]
@@ -636,7 +636,7 @@ var ch = Motions.FMODAudioUtil.PlaySound(File.ReadAllBytes(wav), 0f, SingletonBe
 |---|---|
 | 数据、文案有没有读到 | `loading file from`、`Loaded custom locale for`、`ERROR PARSING` |
 | Lua 有没有加载 | `Loaded Modular Lua Script`、`Failed to load` |
-| Lua 调用了什么 | `Lua -> Modular:`（Modular 配置里 `EnableLogging = true`） |
+| Lua 调用了什么 | `Lua -> Modular:`（默认就开；量很大，正式录制时可在 Modular 配置里关掉 `EnableLogging`） |
 | 指令写错名字 | `Invalid Consequence`、`Invalid Getter` |
 | 状态名没登记 | `Invalid status` |
 | 动作有没有读到 | `[SpriteMotion] Loaded`、`[Appearance]` |
