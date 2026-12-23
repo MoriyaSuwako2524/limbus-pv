@@ -4,6 +4,8 @@
 
 第一个作品：**以实玛利 高级定制::Anthropic Claude 以实玛利**（`configs/ishmael_claude/`）。制作过程见 [docs/pv_making_of.md](docs/pv_making_of.md)。
 
+这个人格也做成了 Lethe 里的可玩人格，设计经验见 [docs/lethe_identity_guide.md](docs/lethe_identity_guide.md)（只有文档，mod 本体不在本仓库）。
+
 > 非官方同人项目，与 Project Moon 无关。仓库**只含代码和配置**，不含任何官方美术、立绘、BGM、音效、语音或生成的素材。这些放在本地的 `ASSET_ROOT` 下，自行准备。
 
 A toolkit for procedurally producing Limbus Company fan-identity PVs: battle-shot rendering, editing/mixing/subtitles, wiki reference download, quantitative comparison with official footage, and Slurm templates for upscaling / LoRA / image-to-video. Code and configs only; no official or generated assets are included.
@@ -33,7 +35,7 @@ cp limbuspv.local.yaml.example limbuspv.local.yaml   # 填 asset_root（以及 H
 | `scripts/fx/` | 特效素材生成器（魔法阵、符文粒子、悬浮文字环、硬币与型号切换转场），从原交互会话整理的旧脚本 |
 | `configs/ishmael_claude/` | `shots.yaml`（每个镜头的最终参数）、`pv.yaml`（整片剪辑、配音、混音、字幕）|
 | `configs/sprite_scale.json` | 各立绘的缩放/脚底锚点 |
-| `docs/` | 制作记录、分镜 v3、人格设定、素材清单、Q 版提示词 |
+| `docs/` | 制作记录、分镜 v3、人格设定、素材清单、Q 版提示词、Lethe 可玩人格设计经验 |
 
 ## 用法 / Quick start
 
